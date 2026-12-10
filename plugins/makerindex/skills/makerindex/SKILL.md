@@ -126,7 +126,16 @@ If the tool is already listed as an unverified card (for example imported from a
 | `hidden` | Hidden by its owner. |
 | `unchanged` | Nothing changed. |
 
-Errors look like `{"error": {"code": "…", "message": "…"}}`. A `422` comes with `error.fields`, a list of `{field, code, message}`: fix those fields and send again. A `409` with `existing_slug` means the same link is already listed: do not list it twice. If it is the user's tool listed by someone else, prove ownership of that slug instead.
+Errors look like `{"error": {"code": "…", "message": "…"}}`. A `422` comes with `error.fields`, a list of `{field, code, message}`: fix those fields and send again. A `409` comes with `existing_slug`:
+
+- `duplicate_link` or `already_listed`: the same link is already listed. Do not list it twice. If it is the user's tool listed by someone else, prove ownership of that slug instead.
+- `similar_tool`: the same owner already has a card with the same name or one-line summary. Change that card instead. If it really is a different tool, give it its own name and summary.
+
+A success can carry `warnings`. `link_unreachable` means the main link did not open when MakerIndex checked it, so the card waits for the owner's approval instead of going live. Tell the user and check the address.
+
+## Keep it alive
+
+A tool that looks abandoned is archived: it leaves default search and lists, but its page stays. This happens when its main link has not opened for 14 days, or when its card has not changed for a year and nobody clicked through to it for 90 days. The owner is told on the dashboard 14 days before. Fixing the link, updating the card or pressing "Still in use" on the dashboard brings it back. Details: https://makerindex.dev/ranking#archive
 
 ## 4. Results
 
