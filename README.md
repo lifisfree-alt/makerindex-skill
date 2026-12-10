@@ -24,3 +24,7 @@ Ask your AI to read https://makerindex.dev/docs/agents. It is the same guide in 
 - Never posts to other communities for you. It can write drafts you post yourself.
 
 Listing is free forever. See https://makerindex.dev/free-forever.
+
+## License
+
+MIT. See [LICENSE](LICENSE). The MakerIndex name and logo are not covered by it.
