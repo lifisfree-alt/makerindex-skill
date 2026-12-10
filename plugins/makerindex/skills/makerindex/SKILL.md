@@ -34,6 +34,7 @@ Follow this guide when the user asks you to publish their tool to MakerIndex, up
 | `platforms` | no | any of `windows`, `macos`, `linux`, `web`, `ios`, `android` |
 | `languages` | no | languages the tool's interface supports, as codes like `en`, `ko` |
 | `tags` | no | up to 5 lowercase words |
+| `alternative_to` | no | up to 3 other products this tool can replace, by name, such as `"Healthchecks.io"`. Counted only once the owner is verified: when 3 or more verified tools name the same product, they are listed on a public page "Alternatives to …". Name only products the tool really replaces; a mismatch holds the card for review. |
 | `install` | no | 1–500 characters, plain steps or a package manager command |
 | `mcp_url` | no | the remote MCP address, only when `kind` is `mcp_server` |
 | `repo_url` | no | the source repository |
