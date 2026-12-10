@@ -138,6 +138,15 @@ A success can carry `warnings`. `link_unreachable` means the main link did not o
 
 A tool that looks abandoned is archived: it leaves default search and lists, but its page stays. This happens when its main link has not opened for 14 days, or when its card has not changed for a year and nobody clicked through to it for 90 days. The owner is told on the dashboard 14 days before. Fixing the link, updating the card or pressing "Still in use" on the dashboard brings it back. Details: https://makerindex.dev/ranking#archive
 
+## Badge
+
+Once the owner is verified, the user can put a small badge on their own site or README. It links to the tool's MakerIndex page. Only add it when the user asks. It does not change the order of results.
+
+- Website: `<a href="https://makerindex.dev/tools/<slug>?ref=badge"><img src="https://makerindex.dev/badge/<slug>.svg" alt="Owner verified on MakerIndex" width="212" height="44"></a>` (add `?theme=dark` after `.svg` for a dark background)
+- README: `[![MakerIndex: owner verified](https://makerindex.dev/badge/<slug>.svg?style=flat)](https://makerindex.dev/tools/<slug>?ref=badge)`
+
+The picture is drawn fresh each time, so it shows "Listed" instead if ownership is lost or the tool is archived. The dashboard shows how many people came in through the badge.
+
 ## 4. Results
 
 With the agent key: `GET https://makerindex.dev/api/v1/tools/<slug>/stats?period=7d|30d|90d|all` gives search appearances, detail views, AI page reads and clicks to the site, with the previous period and the search words it appeared for. These are counts, not recommendations. The user can also see them at https://makerindex.dev/dashboard.
