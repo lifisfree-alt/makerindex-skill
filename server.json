@@ -4,7 +4,16 @@
   "title": "MakerIndex",
   "description": "Find apps, MCP servers and AI agents. From MakerIndex, which checks if AI recommends your product.",
   "websiteUrl": "https://makerindex.dev",
-  "version": "1.0.2",
+  "icons": [
+    {
+      "src": "https://makerindex.dev/icon-512.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "512x512"
+      ]
+    }
+  ],
+  "version": "1.0.3",
   "remotes": [
     {
       "type": "streamable-http",
