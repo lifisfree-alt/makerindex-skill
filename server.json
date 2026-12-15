@@ -2,8 +2,9 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.lifisfree-alt/makerindex",
   "title": "MakerIndex",
-  "description": "Find apps, web services, MCP servers and scripts made by independent makers and small teams.",
-  "version": "1.0.0",
+  "description": "Find small-team apps, sites and MCP servers. From MakerIndex, which checks if AI recommends you.",
+  "websiteUrl": "https://makerindex.dev",
+  "version": "1.0.1",
   "remotes": [
     {
       "type": "streamable-http",
