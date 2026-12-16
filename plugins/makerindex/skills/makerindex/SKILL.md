@@ -60,7 +60,7 @@ Example:
 
 ## 2. Choose how to publish
 
-- **The tool has a GitHub repository the user owns** (a personal repository, not an organization's): use the repository way. No key, no sign-in, and "Owner verified" is automatic.
+- **The tool has a GitHub repository the user owns** (a personal repository, not an organization's): use the repository way. No key, no sign-in, and "Repository verified" is automatic (a meta tag, file or DNS line on the tool's own site gives "Owner verified").
 - **Otherwise** (a web service without a repository, or an organization repository): use the agent key way.
 
 ### Repository way (recommended)
