@@ -142,10 +142,17 @@ A tool that looks abandoned is archived: it leaves default search and lists, but
 
 Once the owner is verified, the user can put a small badge on their own site or README. It links to the tool's MakerIndex page. Only add it when the user asks. It does not change the order of results.
 
-- Website: `<a href="https://makerindex.dev/tools/<slug>?ref=badge"><img src="https://makerindex.dev/badge/<slug>.svg" alt="Owner verified on MakerIndex" width="212" height="44"></a>` (add `?theme=dark` after `.svg` for a dark background)
-- README: `[![MakerIndex: owner verified](https://makerindex.dev/badge/<slug>.svg?style=flat)](https://makerindex.dev/tools/<slug>?ref=badge)`
+- Website: `<a href="https://makerindex.dev/tools/<slug>?ref=badge"><img src="https://makerindex.dev/badge/<slug>.svg" alt="Site owner verified on MakerIndex" width="212" height="44"></a>` (add `?theme=dark` after `.svg` for a dark background)
+- README: `[![MakerIndex: site owner verified](https://makerindex.dev/badge/<slug>.svg?style=flat)](https://makerindex.dev/tools/<slug>?ref=badge)`
+- Text only: `<a href="https://makerindex.dev/tools/<slug>?ref=badge">Listed on <b><u>MakerIndex</u></b></a>`
 
-The picture is drawn fresh each time, so it shows "Listed" instead if ownership is lost or the tool is archived. The dashboard shows how many people came in through the badge.
+If ownership was proven with a GitHub repository, write "Repo owner verified" instead of "Site owner verified" in the image's alt text. The picture itself says the right one.
+
+Before adding a picture badge, check whether the site blocks images from other sites (the `img-src` part of its Content-Security-Policy). If it does, do not loosen that setting. Use the text badge, which loads nothing from outside. With a picture badge, visitors' browsers fetch the image from MakerIndex, which sends their IP address there, as with any image hosted elsewhere. If the site has a privacy policy, tell the user so they can check it.
+
+The picture badge means only that MakerIndex verified who owns the site or repository, and the text badge means only that the tool is listed. Do not write that MakerIndex certified, recommended or tested it.
+
+The picture is drawn fresh each time, so it shows "Listed" instead if ownership is lost or the tool is archived. The text badge does not change by itself: remove it if the card is taken down. The dashboard shows how many people came in through the badge.
 
 ## 4. Results
 
