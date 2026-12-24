@@ -1,6 +1,6 @@
 # MakerIndex skill
 
-A skill that lets your AI publish your own tool to [MakerIndex](https://makerindex.dev/makers) and keep its card up to date. Then you just say: "Publish my tool to MakerIndex".
+A skill that lets your AI publish your own tool to [MakerIndex](https://makerindex.dev/makers), keep its card up to date, and check your site. Then you just say: "Publish my tool to MakerIndex", or "Attach my site to MakerIndex" to do the card, the site check and the fixes in one go.
 
 ## Claude Code
 
@@ -21,6 +21,7 @@ Ask your AI to read https://makerindex.dev/docs/agents. It is the same guide in 
 
 - Writes the tool card (`makerindex.json`) from your README and site, and adds a GitHub Actions workflow that keeps the card up to date when you release. You approve the change once.
 - For tools without a repository, uses an agent key from your MakerIndex dashboard.
+- Runs the free MakerIndex site check (can AI and search crawlers read the page, basic security settings), then fixes what it lists. It shows you each change first and leaves the optional items for you to decide. The address and the result are not stored.
 - Never posts to other communities for you. It can write drafts you post yourself.
 
 Listing is free forever. See https://makerindex.dev/free-forever.
