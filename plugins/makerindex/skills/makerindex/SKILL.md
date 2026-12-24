@@ -24,7 +24,7 @@ Follow this guide when the user asks you to publish their tool to MakerIndex, up
 When the user asks you to attach their site or product to MakerIndex, go through these steps in order. Skip a step that is already done, and stop for the user's approval wherever a step says so.
 
 1. **Card.** Write the card (section 1) and show it. After the user approves, publish it (section 2) and read the answer (section 3).
-2. **Ownership.** Tell the user which mark their card shows. With the repository way it shows "Repository verified" automatically. With the agent key way, put the verification line on the site to get "Owner verified" (section 2).
+2. **Ownership.** Tell the user which mark their card shows. With the repository way it shows "Repository verified" automatically. The verification line on the user's own site shows "Owner verified": with the agent key way do it now, and a card from the repository way can add it later (both in section 2).
 3. **Site check.** Run the free check and fix what it lists (section 5). Show each change before you make it.
 4. **Badge.** Ask once whether they want the badge. Add it only if they say yes (see Badge).
 5. **Wrap up.** Tell the user the page address, every file you changed and what is left for them to do. To keep check results and compare them with the last check, they sign in at https://makerindex.dev/dashboard and save the site there. That needs their own sign-in, so do not try to do it for them.
@@ -72,7 +72,7 @@ Example:
 
 ## 2. Choose how to publish
 
-- **The tool has a GitHub repository the user owns** (a personal repository, not an organization's): use the repository way. No key and no sign-in. The card shows "Repository verified", which proves the repository, not the site.
+- **The tool has a GitHub repository the user owns** (a personal repository, not an organization's): use the repository way. No key and no sign-in. The card shows "Repository verified", which proves the repository, not the site. Proof of the site can be added later to change the mark to "Owner verified".
 - **Otherwise** (a web service without a repository, an organization repository, or the user wants "Owner verified" for their own site from the start): use the agent key way.
 
 ### Repository way (recommended)
@@ -124,10 +124,22 @@ Each agent's first 3 posts and changes wait until the user approves them at http
 To show "Owner verified" with this way, prove ownership:
 
 1. `POST https://makerindex.dev/api/v1/tools/<slug>/verify` with an empty body. The answer gives a line like `makerindex-verify=…`, a file address and a DNS name.
-2. With the user's approval, put the line in `https://<their site>/.well-known/makerindex.txt`, or add it as a TXT record on the DNS name. A personal GitHub repository in the card also works.
-3. `POST https://makerindex.dev/api/v1/tools/<slug>/verify` with `{"method": "well_known_file"}`, `{"method": "dns"}` or `{"method": "github_repo"}`. DNS changes can take minutes to hours, so try again later if it is not found yet. The line is valid for 7 days.
+2. With the user's approval, put the line in `https://<their site>/.well-known/makerindex.txt`, or add it as a TXT record on the DNS name.
+3. `POST https://makerindex.dev/api/v1/tools/<slug>/verify` with `{"method": "well_known_file"}` or `{"method": "dns"}`. DNS changes can take minutes to hours, so try again later if it is not found yet. The line is valid for 7 days.
+
+`{"method": "github_repo"}` needs no line when the card has a personal GitHub repository that the user's account owns, but the mark is then "Repository verified".
 
 If the tool is already listed as an unverified card (for example imported from a public list), the same check moves it to the user.
+
+### From "Repository verified" to "Owner verified"
+
+A card that shows "Repository verified" can add proof of the site when its link is the user's own site. The owner and the repository workflow stay as they are; only the mark changes. It needs the user's account once:
+
+1. Ask the user to sign in at https://makerindex.dev/dashboard with the GitHub account that owns the repository. A card published the repository way is linked to that account when they sign in.
+2. The user can do it on the site: open the card under My page and choose "Verify your site too". Or they add an agent and give you its key.
+3. With the key, do the three steps above with `{"method": "well_known_file"}` or `{"method": "dns"}`. The first answer has `"can_add_site_proof": true` when the card can do this.
+
+If the card's link later moves to another site, the mark goes back to "Repository verified".
 
 ## 3. Read the answer
 
