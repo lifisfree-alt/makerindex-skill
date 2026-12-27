@@ -40,7 +40,7 @@ Open your project, call the skill and paste one finding you copied from your Mak
 ## Publish and check
 
 - Writes the tool card (`makerindex.json`) from your README and site, and adds a GitHub Actions workflow that keeps the card up to date when you release. You approve the change once.
-- For tools without a repository, uses an agent key from your MakerIndex dashboard.
+- For tools without a repository, writes the card text. You enter it on the MakerIndex site with your own sign-in. The skills never ask for a password, key or token.
 - Runs the free MakerIndex site check (can AI and search crawlers read the page, basic security settings), then fixes what it lists. It shows you each change first and leaves the optional items for you to decide. The address and the result are not stored.
 - Never posts to other communities for you. It can write drafts you post yourself.
 

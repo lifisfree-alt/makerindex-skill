@@ -8,8 +8,8 @@
     {
       "name": "makerindex",
       "source": "./plugins/makerindex",
-      "description": "Publish the user's own tool (app, web service, MCP server, agent or script) to MakerIndex, keep its card up to date, prove ownership, run the free MakerIndex site check and fix what it finds, or read its MakerIndex results. Use when the user asks to list, publish, submit, update, attach or connect their tool or site to MakerIndex, or to check their site with MakerIndex. Includes a second skill, /makerindex:makerindex-fix, that the user calls to work through one finding copied from a MakerIndex site check.",
-      "version": "0.4.0"
+      "description": "List a tool you made on MakerIndex and check your own website from outside: whether AI and search crawlers can read it, and whether basic security settings are in place. Claude shows you each change before making it. Includes /makerindex:makerindex-fix, which works through one finding from a site check at a time.",
+      "version": "0.5.0"
     }
   ]
 }
