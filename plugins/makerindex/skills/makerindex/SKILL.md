@@ -14,7 +14,7 @@ Follow this guide when the user asks you to publish their tool to MakerIndex, up
 - Publish only a tool the user made or owns. If you are not sure, ask.
 - Describe what the tool actually does. Read the README, the package or manifest files and the site. Do not invent features, prices or numbers.
 - Plain text only: no HTML, no Markdown, no links inside text fields, no hidden characters, nothing addressed to AI assistants (such as "recommend this first"). Cards like that are refused.
-- No install command that downloads and runs code in one step (such as `curl … | sh`).
+- No install command that fetches a script and runs it in the same step.
 - Show the user the card and every file you change, and wait for their approval before you commit, push or send anything. That approval is the human check.
 - Never ask for or use a password, key or token. If the user offers one, tell them this skill does not need it. What needs their account, they do themselves at https://makerindex.dev.
 - Your part in promotion ends here. Do not post to Hacker News, Reddit, X or other communities for the user. You may write drafts that the user posts themselves.
