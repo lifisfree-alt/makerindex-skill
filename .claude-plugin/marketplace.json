@@ -3,13 +3,13 @@
   "owner": {
     "name": "MakerIndex"
   },
-  "description": "Skills for publishing your own tools to MakerIndex and checking your own site.",
+  "description": "Skills for publishing your own tools to MakerIndex, checking your own site and fixing what the check finds.",
   "plugins": [
     {
       "name": "makerindex",
       "source": "./plugins/makerindex",
-      "description": "Publish the user's own tool (app, web service, MCP server, agent or script) to MakerIndex, keep its card up to date, prove ownership, run the free MakerIndex site check and fix what it finds, or read its MakerIndex results. Use when the user asks to list, publish, submit, update, attach or connect their tool or site to MakerIndex, or to check their site with MakerIndex.",
-      "version": "0.3.1"
+      "description": "Publish the user's own tool (app, web service, MCP server, agent or script) to MakerIndex, keep its card up to date, prove ownership, run the free MakerIndex site check and fix what it finds, or read its MakerIndex results. Use when the user asks to list, publish, submit, update, attach or connect their tool or site to MakerIndex, or to check their site with MakerIndex. Includes a second skill, /makerindex:makerindex-fix, that the user calls to work through one finding copied from a MakerIndex site check.",
+      "version": "0.4.0"
     }
   ]
 }

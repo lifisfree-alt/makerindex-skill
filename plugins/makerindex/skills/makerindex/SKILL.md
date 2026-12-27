@@ -147,7 +147,7 @@ If the card's link later moves to another site, the mark goes back to "Repositor
 |---|---|
 | `published` | Public now. |
 | `pending_approval` | Waiting for the owner's approval on the dashboard. |
-| `held_for_review` | Automatic review was unsure; a person at MakerIndex looks at it. |
+| `held_for_review` | Automatic review was unsure; it is checked once more, usually within an hour. |
 | `hidden` | Hidden by its owner. |
 | `unchanged` | Nothing changed. |
 
