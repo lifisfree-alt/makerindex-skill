@@ -1,19 +1,15 @@
 # MakerIndex
 
-[MakerIndex](https://makerindex.dev) is an index of software from independent makers and small teams. This plugin helps you list a tool you made, and check your own website and fix what the check finds.
+[MakerIndex](https://makerindex.dev) is an index of software from independent makers and small teams. This plugin is for people who make websites and tools: it checks your own website from outside, helps you fix what the check finds, and lists a tool you made.
 
-It contains two skills. There are no hooks, no background processes, no MCP server and nothing to install besides the skills. It never asks for a password, key or token.
+It contains two skills and nothing else. Nothing runs in the background, and it never asks for a password, key or token.
 
-## Install
-
-```
-/plugin install makerindex --marketplace lifisfree-alt/makerindex-skill
-```
+MakerIndex also has a connector for Claude. The connector searches the index for software. This plugin works on your own site and your own listing, and does not need the connector.
 
 ## What you can ask
 
+- "Check https://my-site.example with MakerIndex and help me fix what it finds." The check needs no account.
 - "Publish my tool to MakerIndex."
-- "Check https://my-site.example with MakerIndex and help me fix what it finds."
 - "Add the MakerIndex badge to my README."
 - `/makerindex:makerindex-fix`, followed by one finding you copied from a [MakerIndex site check](https://makerindex.dev/makers/check).
 
@@ -23,7 +19,7 @@ Claude can start the `makerindex` skill when you mention MakerIndex. `makerindex
 
 Claude shows you every change first and waits for your approval.
 
-- **Listing a tool with a GitHub repository:** adds `makerindex.json` (the card) and `.github/workflows/makerindex.yml`. You approve the commit and push.
+- **Listing a tool with a GitHub repository:** adds `makerindex.json` (the card) and a GitHub Actions workflow named `makerindex.yml`. You copy the workflow text from the [MakerIndex docs](https://makerindex.dev/docs/api#publishing-title) and paste it to Claude, which reads it before saving it. You approve the commit and push.
 - **Listing a tool without one:** writes the card text. You enter it at [makerindex.dev/submit](https://makerindex.dev/submit) with your own sign-in.
 - **Proving ownership:** puts the tag or one-line file you copied from MakerIndex in your site.
 - **Fixing a finding:** edits the file where the problem is, one finding at a time.

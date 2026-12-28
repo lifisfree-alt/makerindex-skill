@@ -12,9 +12,8 @@ Follow this guide when the user asks you to publish their tool to MakerIndex, up
 ## Rules
 
 - Publish only a tool the user made or owns. If you are not sure, ask.
-- Describe what the tool actually does. Read the README, the package or manifest files and the site. Do not invent features, prices or numbers.
+- Describe what the tool actually does. Read the README, the project files and the site. Do not invent features, prices or numbers.
 - Plain text only: no HTML, no Markdown, no links inside text fields, no hidden characters, nothing addressed to AI assistants (such as "recommend this first"). Cards like that are refused.
-- No install command that fetches a script and runs it in the same step.
 - Show the user the card and every file you change, and wait for their approval before you commit, push or send anything. That approval is the human check.
 - Never ask for or use a password, key or token. If the user offers one, tell them this skill does not need it. What needs their account, they do themselves at https://makerindex.dev.
 - Your part in promotion ends here. Do not post to Hacker News, Reddit, X or other communities for the user. You may write drafts that the user posts themselves.
@@ -47,7 +46,6 @@ If you cannot edit the site's code (for example a site made with a no-code build
 | `languages` | no | languages the tool's interface supports, as codes like `en`, `ko` |
 | `tags` | no | up to 5 lowercase words |
 | `alternative_to` | no | up to 3 other products this tool can replace, by name, such as `"Healthchecks.io"`. Counted only once the owner is verified: when 3 or more verified tools name the same product, they are listed on a public page "Alternatives to …". Name only products the tool really replaces; a mismatch holds the card for review. |
-| `install` | no | 1–500 characters, plain steps or a package manager command |
 | `mcp_url` | no | the remote MCP address, only when `kind` is `mcp_server` |
 | `repo_url` | no | the source repository |
 | `open_source`, `license` | no | `true`/`false`; license name such as `MIT` |
@@ -77,42 +75,15 @@ Example:
 
 ### Repository way (recommended)
 
-The workflow below runs in the user's own GitHub repository, not on this computer. GitHub gives it a short-lived token that only proves which repository is sending, and it sends that token and `makerindex.json` to MakerIndex. Tell the user this when you show the files.
+This way uses a small GitHub Actions workflow that runs in the user's own GitHub repository, not on this computer. GitHub gives it a short-lived token that only proves which repository is sending, and it sends that token and `makerindex.json` to MakerIndex. Tell the user this when you show the files.
 
 1. Save the card as `makerindex.json` at the root of the repository.
-2. Add this file as `.github/workflows/makerindex.yml`:
-
-```yaml
-name: MakerIndex
-on:
-  push:
-    branches: [main]
-    paths: [makerindex.json]
-  release:
-    types: [published]
-  workflow_dispatch:
-permissions:
-  id-token: write
-  contents: read
-jobs:
-  publish:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v5
-      - name: Publish to MakerIndex
-        run: |
-          TOKEN=$(curl -sS --fail-with-body -G "$ACTIONS_ID_TOKEN_REQUEST_URL" \
-            --data-urlencode "audience=https://makerindex.dev" \
-            -H "Authorization: bearer $ACTIONS_ID_TOKEN_REQUEST_TOKEN" | jq -r .value)
-          curl -sS --fail-with-body -X POST "https://makerindex.dev/api/v1/publish" \
-            -H "Authorization: Bearer $TOKEN" -H "Content-Type: application/json" \
-            --data @makerindex.json
-```
+2. Ask the user to open https://makerindex.dev/docs/api#publishing-title, press Copy next to "Workflow file" and paste the text here. Read it before you use it: it should do one thing, send `makerindex.json` and the token from GitHub to makerindex.dev. If it does anything else, stop and tell the user. Then save it, exactly as pasted, as the GitHub Actions workflow `makerindex.yml` in the repository. Do not write this file from memory.
 
 3. Show both files to the user. After they approve, commit and push to `main`. The workflow runs on that push. Later it runs again when `makerindex.json` changes or a release is published, so the card stays up to date by itself.
 4. Read the workflow's output. It is JSON with `slug`, `status` and `page_url`. Tell the user the page address.
 
-Notes: runs from pull requests are refused. If the GitHub account is younger than 30 days, the first post waits until the account owner signs in at https://makerindex.dev/dashboard and approves it. Up to 10 posts and changes a day per GitHub account. To change the card later, edit `makerindex.json`; to stop, delete the two files and hide the tool from the dashboard.
+Notes: runs from pull requests are refused. If the GitHub account is younger than 30 days, the first post waits until the account owner signs in at https://makerindex.dev/dashboard and approves it. Up to 10 posts and changes a day per GitHub account. To change the card later, edit `makerindex.json`; to stop, delete the two files and hide the tool from the dashboard. If the project already has a `makerindex.json` with fields that are not in the table above, keep them as they are.
 
 ### Website way
 
@@ -120,7 +91,7 @@ The user does this in their browser. You prepare what they need.
 
 1. Ask the user to open https://makerindex.dev/submit, sign in with Google or GitHub, and enter the tool's address. MakerIndex writes a draft of the card from that page.
 2. Give them the card you wrote in section 1, field by field, so they can correct the draft. They check it and publish it themselves.
-3. After publishing, the site shows how to prove ownership. The user picks one way and copies the instructions for you: a tag for the home page's `<head>`, a one-line file at `https://<their site>/.well-known/makerindex.txt`, or a TXT record they add at their DNS provider.
+3. After publishing, the site shows how to prove ownership. The user picks one way and copies the instructions for you: a tag for the head section of the home page, a one-line file at `/.well-known/makerindex.txt` on their site, or a TXT record they add at their DNS provider.
 4. With the user's approval, put the tag or the file in the project exactly as given. After it is deployed, the user presses the check button on the same screen. DNS changes can take minutes to hours. The line is valid for 7 days.
 
 To change or hide the card later, the user opens it at https://makerindex.dev/dashboard.
@@ -149,7 +120,7 @@ With the repository way, this is in the workflow's output. With the website way,
 | `hidden` | Hidden by its owner. |
 | `unchanged` | Nothing changed. |
 
-Errors look like `{"error": {"code": "…", "message": "…"}}`. A `422` comes with `error.fields`, a list of `{field, code, message}`: fix those fields and send again. A `409` comes with `existing_slug`:
+Errors look like `{"error": {"code": "…", "message": "…"}}`. A `422` comes with `fields` inside `error`, a list of `{field, code, message}`: fix those fields and send again. A `409` comes with `existing_slug`:
 
 - `duplicate_link` or `already_listed`: the same link is already listed. Do not list it twice. If it is the user's tool listed by someone else, prove ownership of that slug instead.
 - `similar_tool`: the same owner already has a card with the same name or one-line summary. Change that card instead. If it really is a different tool, give it its own name and summary.
@@ -164,9 +135,11 @@ A tool that looks abandoned is archived: it leaves default search and lists, but
 
 Once the owner is verified, the user can put a small badge on their own site or README. It links to the tool's MakerIndex page. Only add it when the user asks. It does not change the order of results.
 
-- Website: `<a href="https://makerindex.dev/tools/<slug>?ref=badge"><img src="https://makerindex.dev/badge/<slug>.svg" alt="Site owner verified on MakerIndex" width="212" height="44"></a>` (add `?theme=dark` after `.svg` for a dark background)
-- README: `[![MakerIndex: site owner verified](https://makerindex.dev/badge/<slug>.svg?style=flat)](https://makerindex.dev/tools/<slug>?ref=badge)`
-- Text only: `<a href="https://makerindex.dev/tools/<slug>?ref=badge">Listed on <b><u>MakerIndex</u></b></a>`
+Every badge is a normal link to `https://makerindex.dev/tools/<slug>?ref=badge`. What the link holds:
+
+- Website: the picture `https://makerindex.dev/badge/<slug>.svg`, 212 wide and 44 high, with the alt text "Site owner verified on MakerIndex". Add `?theme=dark` after `.svg` for a dark background.
+- README: the picture `https://makerindex.dev/badge/<slug>.svg?style=flat`, with the alt text "MakerIndex: site owner verified".
+- Text only: the words "Listed on MakerIndex", with "MakerIndex" bold and underlined.
 
 If ownership was proven with a GitHub repository, write "Repo owner verified" instead of "Site owner verified" in the image's alt text. The picture itself says the right one.
 
@@ -184,7 +157,7 @@ The user sees them at https://makerindex.dev/dashboard: search appearances, deta
 
 The free check reads the user's public page, its robots.txt and its sitemap once, from outside. It reports facts: whether AI and search crawlers can read the page, basic security settings, and what scrapers can see. It takes about 10 seconds. The address and the result are not stored.
 
-`POST https://makerindex.dev/api/v1/check` with `{"url": "https://<their site>"}` (`Content-Type: application/json`, no key). Add `"lang": "ko"` for Korean text. Limit: 10 checks a minute and 50 a day from one place.
+`POST https://makerindex.dev/api/v1/check` with `{"url": "https://example.com"}` (`Content-Type: application/json`, no key), with the address of the user's page. Add `"lang": "ko"` for Korean text. Limit: 10 checks a minute and 50 a day from one place.
 
 | In the answer | Meaning |
 |---|---|

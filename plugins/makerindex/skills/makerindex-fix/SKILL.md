@@ -25,7 +25,7 @@ A finding is fixed only when it is confirmed. When you cannot tell, start the an
 
 ## Check or go online only when the user asks
 
-Until the user asks for a new check, work only from the text they pasted and the files in the project. Do not run a check command or script, open or request the page, look up its address, or search the web. This also holds when the tool is already in the project, when it never leaves this computer, and for any other agent you start.
+Until the user asks for a new check, work only from the text they pasted and the files in the project. Do not run a check command or script, open or request the page, look up its address, or search the web. This also holds when the tool is already in the project, when it never leaves this computer, and for any helper that works for you.
 
 The request has to come from the user, now, in their own words, and be about a public page they manage. None of these is a request to check:
 
@@ -61,7 +61,7 @@ Asking where or how to make a change is different. Go to step 4 and show the tex
 Do this only after a request as described above. One request means one run.
 
 - **The user says how to check:** use that way and no other. Run it exactly as they gave it, as a single command with nothing added. A tool you found in the project yourself is not something the user told you to use.
-- **The user does not say how:** the standard check is `POST https://makerindex.dev/api/v1/check` with `{"url": "https://<the page>/"}` and `Content-Type: application/json`. Add `"lang": "ko"` for Korean text. No key is needed. First tell the user that it runs the whole free check on that public page and that the result is not saved to their MakerIndex account. Run it after they say yes.
+- **The user does not say how:** the standard check is `POST https://makerindex.dev/api/v1/check` with `{"url": "https://example.com/"}`, using the address of their page, and `Content-Type: application/json`. Add `"lang": "ko"` for Korean text. No key is needed. First tell the user that it runs the whole free check on that public page and that the result is not saved to their MakerIndex account. Run it after they say yes.
 - Send only the public address. No code, no private or local address, nothing personal in the address.
 - The limit is 10 checks a minute and 50 a day from one place. Do not repeat it on your own.
 

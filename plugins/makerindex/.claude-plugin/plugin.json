@@ -1,8 +1,8 @@
 {
   "name": "makerindex",
   "displayName": "MakerIndex",
-  "description": "List a tool you made on MakerIndex and check your own website from outside: whether AI and search crawlers can read it, and whether basic security settings are in place. Claude shows you each change before making it. Includes /makerindex:makerindex-fix, which works through one finding from a site check at a time.",
-  "version": "0.5.1",
+  "description": "Check your own website from outside: whether AI and search crawlers can read it, and whether basic security settings are in place. Then fix what the check finds, one finding at a time with /makerindex:makerindex-fix. You can also list a tool you made on MakerIndex. Claude shows you each change before making it.",
+  "version": "0.5.2",
   "author": {
     "name": "MakerIndex",
     "email": "hello@makerindex.dev",
