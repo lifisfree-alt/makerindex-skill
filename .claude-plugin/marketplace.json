@@ -3,13 +3,13 @@
   "owner": {
     "name": "MakerIndex"
   },
-  "description": "Skills for checking your own site, fixing what the check finds and publishing your own tools to MakerIndex.",
+  "description": "Find software on MakerIndex, check your own site, fix what the check finds and publish your own tools.",
   "plugins": [
     {
       "name": "makerindex",
       "source": "./plugins/makerindex",
-      "description": "Check your own website from outside: whether AI and search crawlers can read it, and whether basic security settings are in place. Then fix what the check finds, one finding at a time with /makerindex:makerindex-fix. You can also list a tool you made on MakerIndex. Claude shows you each change before making it.",
-      "version": "0.5.2"
+      "description": "Find software from independent makers, check your own website from outside, and fix what the check finds. The check shows whether AI and search crawlers can read your site and whether basic security settings are in place. You can also list a tool you made. Claude can edit files in your project and tells you what it changed. In Korean: 메이커인덱스.",
+      "version": "0.6.0"
     }
   ]
 }

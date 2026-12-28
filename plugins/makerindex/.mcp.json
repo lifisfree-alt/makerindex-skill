@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "makerindex": {
+      "type": "http",
+      "url": "https://makerindex.dev/mcp"
+    }
+  }
+}

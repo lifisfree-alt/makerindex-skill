@@ -1,8 +1,8 @@
 {
   "name": "makerindex",
   "displayName": "MakerIndex",
-  "description": "Check your own website from outside: whether AI and search crawlers can read it, and whether basic security settings are in place. Then fix what the check finds, one finding at a time with /makerindex:makerindex-fix. You can also list a tool you made on MakerIndex. Claude shows you each change before making it.",
-  "version": "0.5.2",
+  "description": "Find software from independent makers, check your own website from outside, and fix what the check finds. The check shows whether AI and search crawlers can read your site and whether basic security settings are in place. You can also list a tool you made. Claude can edit files in your project and tells you what it changed. In Korean: 메이커인덱스.",
+  "version": "0.6.0",
   "author": {
     "name": "MakerIndex",
     "email": "hello@makerindex.dev",
@@ -12,6 +12,7 @@
   "repository": "https://github.com/lifisfree-alt/makerindex-skill",
   "license": "MIT",
   "keywords": [
+    "software-search",
     "publish",
     "directory",
     "site-check",

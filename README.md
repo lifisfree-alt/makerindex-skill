@@ -1,18 +1,27 @@
-# MakerIndex skills
+# MakerIndex plugin
 
-Two skills for your AI:
+One connection and two skills for your AI:
 
+- The connection searches [MakerIndex](https://makerindex.dev), an index of software from independent makers. You just say: "Find an app on MakerIndex that tracks club dues". It only reads, and needs no login.
 - `makerindex` publishes your own tool to [MakerIndex](https://makerindex.dev/makers), keeps its card up to date and checks your site. You just say: "Publish my tool to MakerIndex", or "Attach my site to MakerIndex" to do the card, the site check and the fixes in one go.
 - `makerindex-fix` works through one finding from a [MakerIndex site check](https://makerindex.dev/makers/check). It runs only when you call it.
 
 ## Claude Code
 
 ```
+claude plugin install makerindex
+```
+
+Start a new session, or type `/reload-plugins`, to use it.
+
+If your version of Claude Code can't find it, add this repository first:
+
+```
 claude plugin marketplace add lifisfree-alt/makerindex-skill
 claude plugin install makerindex@makerindex
 ```
 
-Already installed? Get the new version:
+Added it from this repository before? Get the new version:
 
 ```
 claude plugin marketplace update makerindex
@@ -21,7 +30,7 @@ claude plugin update makerindex@makerindex
 
 ## Codex
 
-Copy the two folders in `plugins/makerindex/skills` to `~/.agents/skills` (on Windows `%USERPROFILE%\.agents\skills`). To get a new version, copy them again.
+Copy the two folders in `plugins/makerindex/skills` to `~/.agents/skills` (on Windows `%USERPROFILE%\.agents\skills`). To get a new version, copy them again. To search for software too, [add the connection](https://makerindex.dev/connect).
 
 Copy the whole `makerindex-fix` folder, not only `SKILL.md`. The file in its `agents` folder keeps Codex from starting it on its own.
 
